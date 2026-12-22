@@ -1,0 +1,16 @@
+services:
+  socialpulse:
+    build: .
+    image: socialpulse:latest
+    ports: ["8000:8000"]
+    env_file: [backend/.env.example]
+    environment:
+      SP_PRELOAD_MODELS: "true"
+    volumes:
+      - hf-cache:/models      # downloaded model weights survive rebuilds
+      - app-data:/data        # SQLite database
+    restart: unless-stopped
+
+volumes:
+  hf-cache:
+  app-data:

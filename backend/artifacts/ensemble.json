@@ -1,0 +1,9 @@
+{
+  "strategy": "mean",
+  "members": [
+    "sentiment",
+    "sentiment_bertweet",
+    "sentiment_multilingual"
+  ],
+  "reason": "No held-out split is clean for all three sentiment models (BERTweet saw TweetEval validation), so a parameter-free mean is the robust choice; it is also immune to the val/test label shift."
+}
