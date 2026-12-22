@@ -4,10 +4,10 @@
 
 # Social Pulse
 
-**Multi-model sentiment intelligence for social media posts and reviews.**
+---
+<img width="1857" height="1030" alt="image" src="https://github.com/user-attachments/assets/e39f6c58-d7af-45ae-83ff-3bcff6f85cfc" />
 
-Sentiment, 28 emotions, sarcasm, toxicity and aspect-level opinions from eight transformer models,<br/>
-with word-level explanations, batch dashboards, live feeds and a reproducible benchmark.
+---
 
 [![CI](https://github.com/PrahasHegde/Social-Pulse-sentiment-Analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/PrahasHegde/Social-Pulse-sentiment-Analysis/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.11-3776ab?logo=python&logoColor=white)
@@ -257,4 +257,5 @@ Models by [Cardiff NLP](https://huggingface.co/cardiffnlp), [finiteautomata](htt
 
 ## License
 
-[MIT](LICENSE)
+## 📄 License
+This project is open-source under the MIT License.
