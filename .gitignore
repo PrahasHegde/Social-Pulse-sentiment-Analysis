@@ -1,17 +1,27 @@
-# Python Bytecode & Cache files
+# Personal learning notes (kept local, per request)
+developer_guide.md
+
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 .Python
+.pytest_cache/
+.ruff_cache/
 
-# Virtual Environment
+# Virtual environments
 venv/
 env/
 ENV/
 .venv/
 
-# Large Model Binaries & Assets (Keep model files local, do not commit 500MB+ models)
+# Secrets / local config
+.env
+.env.*
+!.env.example
+
+# Model binaries (downloaded from the Hugging Face Hub at runtime)
 model_assets/
 *.onnx
 *.bin
@@ -20,22 +30,28 @@ model_assets/
 *.pt
 *.pth
 
-# Dataset / Batch Outputs
+# Runtime data and ML caches
+backend/data/
+backend/ml/cache/
+
+# Datasets / batch outputs (the demo sample is the only CSV we ship)
 *.csv
 *.xlsx
 *.parquet
-!example_sample.csv # Optional: keep small example datasets
+!backend/sample_data/example_sample.csv
 
-# Streamlit Local Configurations & Secrets
-.streamlit/secrets.toml
+# Frontend
+node_modules/
+frontend/dist/
+*.tsbuildinfo
 
-# IDE & Editor Settings
+# IDE & OS
 .vscode/
 .idea/
 *.swp
 *.swo
 .DS_Store
+Thumbs.db
 
-# Logs & Temporary Files
+# Logs
 *.log
-.pytest_cache/

@@ -1,0 +1,9 @@
+venv/
+**/__pycache__/
+**/node_modules/
+frontend/dist/
+backend/data/
+backend/ml/cache/
+model_assets/
+.git/
+developer_guide.md

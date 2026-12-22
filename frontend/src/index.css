@@ -1,0 +1,190 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+@import "tailwindcss";
+
+/*
+ * Design tokens. Components never hard-code colours: they use these roles,
+ * so light/dark mode is a single attribute swap on <html data-theme>.
+ *
+ * Eye comfort: neither theme uses pure black or pure white text on pure
+ * backgrounds. Dark mode is a blue-tinted slate (less glare than #000 and
+ * less halation of bright text); body text sits around 13:1 contrast instead of 21:1.
+ *
+ * Sentiment colours form a diverging scale: red (negative), gray midpoint
+ * (neutral), blue (positive), validated for colour-vision deficiency.
+ * The brand accent is violet on purpose, so a button never reads as "positive".
+ */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --page: #f4f5f8;
+  --surface: #ffffff;
+  --surface-2: #f7f8fa;
+  --surface-3: #eceef3;
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.15);
+  --ink: #161a23;
+  --ink-2: #545b6b;
+  --ink-3: #868c9b;
+  --grid: #e9ebef;
+  --axis: #c5c9d1;
+
+  --accent: #6354e8;
+  --accent-ink: #5243d6;
+  --accent-soft: rgba(99, 84, 232, 0.09);
+  --accent-ring: rgba(99, 84, 232, 0.35);
+
+  --neg: #dc3c3d;
+  --neu: #8b8f98;
+  --pos: #257de0;
+  --neg-soft: rgba(220, 60, 61, 0.1);
+  --neu-soft: rgba(139, 143, 152, 0.14);
+  --pos-soft: rgba(37, 125, 224, 0.1);
+
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600;
+  --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
+
+  --good: #0aac23; --warning: #f2a600; --serious: #f18a59; --critical: #dc3c3d;
+  --good-ink: #00751a;
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 8px -2px rgba(15, 23, 42, 0.05);
+  --shadow-pop: 0 12px 40px -8px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.06);
+  --glow-1: rgba(99, 84, 232, 0.07);
+  --glow-2: rgba(37, 125, 224, 0.05);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0e1016;
+  --surface: #151820;
+  --surface-2: #1a1e27;
+  --surface-3: #232836;
+  --border: rgba(148, 163, 184, 0.1);
+  --border-strong: rgba(148, 163, 184, 0.2);
+  --ink: #e4e6ec;
+  --ink-2: #a2a8b6;
+  --ink-3: #737a8b;
+  --grid: #232733;
+  --axis: #3d4250;
+
+  --accent: #6d5ef0;
+  --accent-ink: #aba2fa;
+  --accent-soft: rgba(124, 110, 245, 0.14);
+  --accent-ring: rgba(124, 110, 245, 0.45);
+
+  --neg: #eb6263;
+  --neu: #a3a7b0;
+  --pos: #338ced;
+  --neg-soft: rgba(235, 98, 99, 0.14);
+  --neu-soft: rgba(163, 167, 176, 0.12);
+  --pos-soft: rgba(51, 140, 237, 0.14);
+
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
+  --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
+  --good-ink: #5fcf6a;
+
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-pop: 0 16px 48px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(148, 163, 184, 0.12);
+  --glow-1: rgba(124, 110, 245, 0.09);
+  --glow-2: rgba(51, 140, 237, 0.06);
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-neg: var(--neg);
+  --color-neu: var(--neu);
+  --color-pos: var(--pos);
+  --color-neg-soft: var(--neg-soft);
+  --color-neu-soft: var(--neu-soft);
+  --color-pos-soft: var(--pos-soft);
+  --color-good: var(--good);
+  --color-good-ink: var(--good-ink);
+  --color-warning: var(--warning);
+  --color-serious: var(--serious);
+  --color-critical: var(--critical);
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--shadow-pop);
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  /* Two very soft glows give depth without competing with the data. */
+  background:
+    radial-gradient(1100px 520px at 12% -12%, var(--glow-1), transparent 70%),
+    radial-gradient(900px 480px at 100% -5%, var(--glow-2), transparent 70%),
+    var(--page);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01", "ss03"; /* Inter: single-storey a, open digits */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--accent-soft); }
+:focus-visible:not(input, textarea, select) { outline: 2px solid var(--accent-ring); outline-offset: 2px; border-radius: 6px; }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Recharts: keep chrome recessive and theme-aware */
+.recharts-cartesian-grid line { stroke: var(--grid); }
+.recharts-cartesian-axis-line, .recharts-cartesian-axis-tick-line { stroke: var(--axis); }
+.recharts-text { fill: var(--ink-3); font-size: 11px; }
+.recharts-polar-grid-angle line, .recharts-polar-grid-concentric polygon { stroke: var(--grid); }
+.recharts-polar-angle-axis-tick .recharts-text { fill: var(--ink-2); }
+.recharts-surface:focus, .recharts-wrapper:focus, .recharts-sector:focus { outline: none; }
+
+/* Scrollbars */
+* { scrollbar-width: thin; scrollbar-color: var(--surface-3) transparent; }
+
+/* Loading shimmer */
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+.skeleton { position: relative; overflow: hidden; background: var(--surface-2); border-radius: 14px; border: 1px solid var(--border); }
+.skeleton::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--ink) 5%, transparent), transparent);
+  animation: shimmer 1.6s infinite;
+}
+
+/* Entrance motion: short, small distance, staggered by --i */
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(-6px) scale(0.98); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fade-up 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.stagger > * { animation: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 45ms); }
+.stagger > *:nth-child(1) { --i: 0; } .stagger > *:nth-child(2) { --i: 1; } .stagger > *:nth-child(3) { --i: 2; }
+.stagger > *:nth-child(4) { --i: 3; } .stagger > *:nth-child(5) { --i: 4; } .stagger > *:nth-child(6) { --i: 5; }
+.stagger > *:nth-child(7) { --i: 6; } .stagger > *:nth-child(n+8) { --i: 7; }
+.fade-in { animation: fade-in 0.2s ease-out both; }
+.pop-in { animation: pop-in 0.18s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* Gradient text for the brand moments only (hero headline, logo) */
+.text-gradient {
+  background: linear-gradient(100deg, var(--ink) 20%, color-mix(in oklab, var(--accent) 70%, var(--ink)) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* Subtle dotted texture for hero panels */
+.dots {
+  background-image: radial-gradient(color-mix(in oklab, var(--ink) 9%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up, .stagger > *, .fade-in, .pop-in, .skeleton::after { animation: none !important; }
+  * { transition-duration: 0.01ms !important; }
+}
